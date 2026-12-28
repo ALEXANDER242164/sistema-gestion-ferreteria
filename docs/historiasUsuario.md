@@ -58,29 +58,25 @@ Criterios de aceptación
 #### Requisito funcional
 Debe generar alertas cuando los niveles de inventario sean bajos.
 
-#### Logica de negocio
-- El vendedor y el admnistrador son personal actorizado y pueden acceder a esta funcionalidad.
-- Es stock minimo si "stockActual <= stockMinimo"
-
 #### Descripción
-**Como** personal autorizado, **quiero** identificar rápidamente los productos con stock bajo en la pagina del inventario, **para** tomar acciones de reposición oportunamente.
+**Como** personal autorizado, **quiero** identificar rápidamente los productos con stock bajo en la página de inventario, **para** reponerlos a tiempo.
 
 #### Criterios de aceptación
 
 ##### Escenario 1: Productos con stock bajo o nulo
-- **Dado** que soy personal autorizado, estoy en el modulo de inventario y existen productos que cumplen con la condición de stock mínimo, 
-- **Cuando** el se haga una venta o modificacion de inventario y el producto se encuentre con stockMinimo,
-- **entonces** el sistema debe mostrar por cada producto afectado:
-    - Una etiqueta con el texto "Stock bajo"
-    - Resaltar visualmente con el color naranja (Hex: #FF8C00) si el stock es bajo es decir que el stockActual <= stockMinimo
-    - Resaltar visualmente con el color rojo (Hex: #FF0000) si el stock es critico es decir el stockActual = 0
+- **Dado** que tengo acceso a las alertas según [RN-001](reglasNegocio.md#rn-001) y estoy en el módulo de inventario,
+- **Cuando** una venta o una modificación del inventario deja uno o más productos en condición de alerta según [RN-002](reglasNegocio.md#rn-002),
+- **Entonces** el sistema muestra la etiqueta y el color que corresponden a cada producto afectado según [RN-003](reglasNegocio.md#rn-003).
 
-#### Escenario 2: Filtrado de productos con stock bajo
-- **Dado** el personal autorizado esta en el modulo de inventario, 
-- **Cuando** se queria ver los productos con stockBajo y seleccione la opcion de filtrado
-- **entonces** debe mostrarse todo los productos en listo de mayor a menor (usando como referencia aquello con inventario bajo o nulo), lo de inventario nulo deben de estar ordenas de forma alfabetica. 
+##### Escenario 2: Filtrado de productos con stock bajo
+- **Dado** que tengo acceso a las alertas según [RN-001](reglasNegocio.md#rn-001) y estoy en el módulo de inventario,
+- **Cuando** selecciono el filtro de stock bajo,
+- **Entonces** el sistema muestra los productos que cumplen [RN-002](reglasNegocio.md#rn-002) en el orden definido por [RN-004](reglasNegocio.md#rn-004).
 
-- Dado que un producto tiene stock suficiente, entonces no debe mostrarse como alerta ni destacarse visualmente.
+##### Escenario 3: Productos con stock suficiente
+- **Dado** que tengo acceso a las alertas según [RN-001](reglasNegocio.md#rn-001) y un producto tiene stock suficiente según [RN-002](reglasNegocio.md#rn-002),
+- **Cuando** consulto el producto en el inventario,
+- **Entonces** el sistema lo muestra sin etiqueta ni resaltado de alerta, según [RN-002](reglasNegocio.md#rn-002).
 
 # Registro de Ventas y Compras
 
